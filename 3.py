@@ -33,9 +33,12 @@ def rotate_vector_cw(a, b):
 def next_point(r, c, dr, dc):
     return r+dc, c-dr
 
+# Returns True iff (r, c) is a valid coordinate in the grid.
 def in_grid(r, c, grid):
     return 0 <= r < len(grid) and 0 <= c < len(grid[0])
 
+# Returns True iff (r1, c1) and (r2, c2) are two consecutive vertices on a
+# square in the grid. 
 def is_square(r1, c1, r2, c2, grid):
     r_prev, c_prev = r1, c1
     r_curr, c_curr = r2, c2
