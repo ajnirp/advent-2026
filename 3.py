@@ -70,4 +70,4 @@ for i in range(len(trees)):
 
 assert(tilted_squares % 2 == 0)
 num_squares += (tilted_squares // 2)
-print(num_squares)
+print(num_squares)  # 1622
