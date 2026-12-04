@@ -14,14 +14,17 @@ def min_instructions(code):
     window_len = 2
     for window_len in range(2, len(code)+1):
         num_rows = math.ceil(len(code) / window_len)
-        # Check if all columns are satisfied. A column is satisfied if there's
-        # at most 1 unique non-? letter in it. We're looking for the minimum
-        # window length for which all columns are satisfied.
+        # We reshape the code into a grid, like `window_len ⍴ code` in APL. Then
+        # we check if all columns are satisfied. A column is satisfied if
+        # there's at most 1 unique non-? letter in it. We're looking for the
+        # minimum window length for which all columns are satisfied.
         all_cols_satisfied = True
         for col_idx in range(window_len):
             unique_letters_in_col = set()
             for row_idx in range(num_rows):
                 index = row_idx*window_len + col_idx
+                # Handle the all-too-common case of when `len(code)` is not
+                # divisible by `window_len`.
                 if index >= len(code):
                     break
                 letter = code[index]
