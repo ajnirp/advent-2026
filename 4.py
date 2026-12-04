@@ -8,7 +8,6 @@ def min_instructions(code):
     # Easy early exit: these will always be satisfiable with `window_len == 1`.
     if len(unique_letters) < 2:
         return 1
-    window_len = 2
     for window_len in range(2, len(code)+1):
         num_rows = math.ceil(len(code) / window_len)
         # We reshape the code into a grid, like `window_len ⍴ code` in APL. Then
@@ -34,7 +33,7 @@ def min_instructions(code):
         if all_cols_satisfied:
             return window_len
     # This is unreachable, just added this to make the typechecker happy.
-    return window_len
+    return 0
 
 print(sum(map(min_instructions, codes)))  # 7995
 
