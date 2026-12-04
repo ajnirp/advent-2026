@@ -4,11 +4,8 @@ with open('4.txt', 'r') as file:
     codes = [line.strip() for line in file.readlines()]
 
 def min_instructions(code):
-    unique_letters = set()
-    for char in code:
-        if char != '?':
-            unique_letters.add(char)
-    # Easy early exit.
+    unique_letters = set(char for char in code if char != '?')
+    # Easy early exit: these will always be satisfiable with `window_len == 1`.
     if len(unique_letters) < 2:
         return 1
     window_len = 2
