@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from typing import NamedTuple
 
 with open('5.txt', 'r') as file:
     data = file.read()
@@ -46,8 +46,7 @@ def apply_action(value, action):
     else:
         raise ValueError(f'Unknown action type: {action=}')
 
-@dataclass
-class GraphNode:
+class GraphNode(NamedTuple):
     value: int
     steps: int  # minimum steps to reach this node from 0
 
