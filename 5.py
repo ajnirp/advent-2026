@@ -46,25 +46,27 @@ def apply_action(value, action):
     else:
         raise ValueError(f'Unknown action type: {action=}')
 
-class GraphNode(NamedTuple):
-    value: int
-    steps: int  # minimum steps to reach this node from 0
+# Item in a BFS queue.
+class QueueItem(NamedTuple):
+    node: int  # node value
+    steps: int  # minimum steps to reach this node from `0`
 
+# Returns the sum of values that are at most `max_steps` from `0`.
 def bfs(max_steps):
-    queue: list[GraphNode] = [GraphNode(0, 0)]
+    queue: list[QueueItem] = [QueueItem(0, 0)]
     seen: set[int] = set([0])
     while queue:
-        new_queue: list[GraphNode] = []
-        for node in queue:
-            if node.steps >= max_steps:
+        new_queue: list[QueueItem] = []
+        for item in queue:
+            if item.steps >= max_steps:
                 continue
             for action in ACTIONS:
-                candidate = apply_action(node.value, action)
+                candidate = apply_action(item.node, action)
                 if candidate in seen:
                     continue
                 else:
                     seen.add(candidate)
-                    new_queue.append(GraphNode(candidate, node.steps+1))
+                    new_queue.append(QueueItem(candidate, item.steps+1))
         queue = new_queue
     return sum(seen)
 
