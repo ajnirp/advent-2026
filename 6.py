@@ -112,3 +112,5 @@ print(f'{COORDS=}')
 print(f'{distances=}')
 waves = [find_wave(COORDS[start], get_manhattan_nbrs, distances[start]) for start in COORDS]
 print(intersect_sets(waves))  # Multiple. And interestingly it's the same for waves[:2]. It's unique for the smaller test case. Need a different algo? TODO
+
+# TODO: figure out the four corners using their distances to the 1, 2, 3 lights, and then go from there?
