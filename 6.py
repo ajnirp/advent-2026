@@ -108,6 +108,7 @@ def get_manhattan_nbrs(pair):
         yield x+direction[i], y+direction[i+1]
 
 distances = {start: find_shortest_path_length(start, '2026', nbrs) for start in COORDS}
-# print(distances)
+print(f'{COORDS=}')
+print(f'{distances=}')
 waves = [find_wave(COORDS[start], get_manhattan_nbrs, distances[start]) for start in COORDS]
 print(intersect_sets(waves))  # Multiple. And interestingly it's the same for waves[:2]. It's unique for the smaller test case. Need a different algo? TODO
