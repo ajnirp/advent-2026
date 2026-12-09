@@ -1,6 +1,6 @@
 import collections
 
-with open('1.txt', 'r') as file:
+with open(0) as file:
     freq = list(collections.Counter(file.readlines()).items())
     freq.sort(key=lambda pair: pair[1], reverse=True)
 

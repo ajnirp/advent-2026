@@ -3,7 +3,7 @@ import sys
 
 sys.setrecursionlimit(30)
 
-with open('7.txt', 'r') as file:
+with open(0) as file:
     lines = [line.strip() for line in file.readlines()]
 
 BETWEEN = 0
@@ -93,4 +93,4 @@ def evaluate(item: str | tuple, instructions: dict[str, tuple], reverse_map: dic
             return EvaluateResult.failed() 
         return evaluate(reverse_map[instruction], instructions, reverse_map)
 
-print(evaluate('X', instructions, reverse_map))
+print(evaluate('X', instructions, reverse_map))  # recursion depth exceeded. TODO⌈

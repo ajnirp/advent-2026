@@ -1,6 +1,6 @@
 from typing import NamedTuple
 
-with open('5.txt', 'r') as file:
+with open(0) as file:
     data = file.read()
 
 LITERAL = 0

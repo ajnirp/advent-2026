@@ -3,7 +3,7 @@ from collections import Counter
 COLORS = 'roygbv'
 INDICES = {color:index for index, color in enumerate(COLORS)}
 
-with open('2.txt', 'r') as file:
+with open(0) as file:
     instructions = file.read().strip()
 
 position = distance = 0

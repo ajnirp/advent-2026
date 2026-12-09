@@ -1,6 +1,6 @@
 import math
 
-with open('4.txt', 'r') as file:
+with open(0) as file:
     codes = [line.strip() for line in file.readlines()]
 
 def min_instructions(code):

@@ -1,7 +1,7 @@
 from collections import defaultdict
 from typing import Callable, Generic, NamedTuple, TypeVar
 
-with open('6.txt', 'r') as file:
+with open(0) as file:
     lines = file.readlines()
 
 nbrs = defaultdict(list)
