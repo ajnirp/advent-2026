@@ -47,8 +47,7 @@ print(acc)  # 11223038
 # Returns the number of possible values that `acc` could've had before executing
 # `instruction`, given its final value.
 def invert_and_exec_instruction(final: int, instruction: tuple) -> set[int]:
-    operator = instruction[0]
-    value = instruction[1]
+    operator, value = instruction[:2]
     if operator == ADD:
         return set([final - value])
     elif operator == SUB:
@@ -56,24 +55,12 @@ def invert_and_exec_instruction(final: int, instruction: tuple) -> set[int]:
     # conditional operators
     comparator, compare_value = instruction[2:]
     result = set()
-    if operator == COND_ADD:
-        candidate = final - value  # i.e. the comparison succeeded
-        # print(f'considering compare success {candidate=}')
-        if comparison_holds(candidate, comparator, compare_value):
-            result.add(candidate)
-        candidate = final  # i.e. the comparison failed
-        # print(f'considering compare fail {candidate=}')
-        if not comparison_holds(candidate, comparator, compare_value):
-            result.add(candidate)
-    else:
-        candidate = value - final  # i.e. the comparison succeeded
-        # print(f'considering compare success {candidate=}')
-        if comparison_holds(candidate, comparator, compare_value):
-            result.add(candidate)
-        candidate = final  # i.e. the comparison failed
-        # print(f'considering compare fail {candidate=}')
-        if not comparison_holds(candidate, comparator, compare_value):
-            result.add(candidate)
+    candidate = final - value if operator == COND_ADD else value - final # the comparison succeeded
+    if comparison_holds(candidate, comparator, compare_value):
+        result.add(candidate)
+    candidate = final  # the comparison failed
+    if not comparison_holds(candidate, comparator, compare_value):
+        result.add(candidate)
     return result
 
 acc = 2026
